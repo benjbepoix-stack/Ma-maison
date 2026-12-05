@@ -346,3 +346,20 @@ html.flow-open, html.flow-open body { overflow: hidden; }
 .odo__roll { display: flex; flex-direction: column; transition: transform var(--spring-bounce-dur, 500ms) var(--spring-bounce, cubic-bezier(.34, 1.5, .64, 1)); }
 .odo__roll > span { height: 1.15em; line-height: 1.15em; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .fab { animation: none; } }
+
+/* ---------- Bandeau sous la barre d'état (iOS, web app sur l'écran d'accueil) ----------
+   Depuis iOS 26/27, Safari ajoute un flou système en haut des web apps. Un élément
+   fixe, opaque et collé au bord haut lui fait reprendre sa couleur au lieu de flouter.
+   Hauteur = zone de la barre d'état uniquement (0 dans Safari classique) : la mise en
+   page ne bouge pas, l'en-tête gère déjà cette marge. Suit le thème via --bg. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 35;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  pointer-events: none;
+}
